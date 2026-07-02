@@ -6,12 +6,16 @@
   "homepage": "https://github.com/Wombatfreak6/envdiff",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Wombatfreak6/envdiff"
+    "url": "git+https://github.com/Wombatfreak6/envdiff.git"
   },
   "license": "MIT",
   "bin": {
-    "dotdrift": "./index.js"
+    "dotdrift": "index.js"
   },
+  "files": [
+    "index.js",
+    "README.md"
+  ],
   "engines": {
     "node": ">=18"
   }
