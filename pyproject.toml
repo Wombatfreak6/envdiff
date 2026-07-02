@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "envdiff"
+version = "0.1.0"
+description = "Detect and report drift between .env files"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["dotenv", "env", "environment", "diff", "devtools", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "typer>=0.12"]
+
+[project.scripts]
+envdiff = "envdiff.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Wombatfreak6/envdiff"
+Repository = "https://github.com/Wombatfreak6/envdiff"
+"Bug Tracker" = "https://github.com/Wombatfreak6/envdiff/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["envdiff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"

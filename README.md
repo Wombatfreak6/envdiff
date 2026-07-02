@@ -1,0 +1,180 @@
+# envdiff
+
+> Detect drift between your `.env` files — locally, in CI, and against your live environment.
+
+[![PyPI version](https://img.shields.io/pypi/v/envdiff)](https://pypi.org/project/envdiff/)
+[![Python versions](https://img.shields.io/pypi/pyversions/envdiff)](https://pypi.org/project/envdiff/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/Wombatfreak6/envdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/Wombatfreak6/envdiff/actions/workflows/ci.yml)
+
+---
+
+## Install
+
+```bash
+pip install envdiff
+```
+
+Or via npm (requires Python 3.11+ on `$PATH`):
+
+```bash
+npx envdiff
+```
+
+---
+
+## Quick start
+
+```bash
+# Compare .env against .env.example (the defaults)
+envdiff check
+
+# Compare two specific files
+envdiff check .env .env.staging
+
+# Fail the build if any extra, undocumented keys exist
+envdiff check --strict
+
+# Pipe JSON output into jq
+envdiff check --json | jq .missing
+
+# Generate a redacted .env.example from your real .env
+envdiff sync .env --output .env.example
+
+# Check the live process environment against a reference
+envdiff live .env.example
+
+# Re-run check every time .env changes (Ctrl+C to stop)
+envdiff watch
+```
+
+---
+
+## Python API
+
+```python
+from envdiff import compare, parse
+
+# Programmatic diff — accepts file paths, raw strings, or plain dicts
+result = compare(".env", ".env.example", strict=True, check_conflicts=True)
+
+if not result.is_clean():
+    print("Missing keys:", result.missing)
+    print("Unset keys:  ", result.unset)
+    print("Conflicts:   ", result.conflicts)
+    print(result.summary())
+
+# Parse a .env file directly
+parsed = parse(".env")
+for key, entry in parsed.entries.items():
+    print(f"{key} = {entry.value!r}  (line {entry.line_number})")
+```
+
+---
+
+## Commands
+
+### `check`
+
+```
+envdiff check [SOURCE] [REFERENCE] [OPTIONS]
+```
+
+Compare SOURCE (default: `.env`) against REFERENCE (default: `.env.example`)
+and report missing, extra, unset, or conflicting keys.
+
+| Option | Description |
+|--------|-------------|
+| `--strict` | Exit 2 when extra (undocumented) keys exist |
+| `--ignore KEY` | Exclude KEY from all comparisons (repeatable) |
+| `--conflicts` | Also detect keys that differ in value |
+| `--json` | Emit JSON parseable by `jq` |
+| `--quiet` / `-q` | Suppress all output; only set exit code |
+
+**Exit codes:** `0` clean · `1` missing/unset · `2` strict+extra · `3` file not found
+
+---
+
+### `sync`
+
+```
+envdiff sync [SOURCE] [OPTIONS]
+```
+
+Generate a `.env.example` from SOURCE with every value redacted (set to `""`).
+A header comment block is prepended automatically.
+
+| Option | Description |
+|--------|-------------|
+| `--output` / `-o` | Output file path (default: `.env.example`) |
+| `--overwrite` | Allow overwriting an existing file |
+| `--dry-run` | Print to stdout; write nothing |
+
+---
+
+### `live`
+
+```
+envdiff live [REFERENCE] [OPTIONS]
+```
+
+Compare `os.environ` (the live running environment) against REFERENCE.
+Useful in Docker entrypoints and CI environments to verify all required
+variables are injected before the application starts.
+
+| Option | Description |
+|--------|-------------|
+| `--ignore KEY` | Exclude KEY (repeatable) |
+| `--json` | JSON output |
+
+---
+
+### `watch`
+
+```
+envdiff watch [SOURCE] [REFERENCE] [OPTIONS]
+```
+
+Poll SOURCE for file changes and re-run `check` on every save.
+Uses `stat().st_mtime` — no external dependencies.
+
+| Option | Description |
+|--------|-------------|
+| `--interval` | Poll interval in seconds (default: 2) |
+| `--json` | JSON output per check |
+
+Press **Ctrl+C** to stop cleanly (exit 0).
+
+---
+
+## CI integration
+
+Add this step to your workflow to gate merges on a clean env:
+
+```yaml
+- name: Check .env drift
+  run: |
+    pip install envdiff
+    envdiff check .env.ci .env.example --strict
+```
+
+Or pipe JSON results into a downstream step:
+
+```yaml
+- name: Env drift report
+  run: envdiff check --json --quiet > env_report.json
+```
+
+---
+
+## Why not just use `python-dotenv`?
+
+`python-dotenv` **loads** `.env` files into `os.environ`. `envdiff` **audits**
+them — it tells you what is missing, what is undocumented, and what has drifted
+between environments. They solve different problems and work well together.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
