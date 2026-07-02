@@ -1,5 +1,5 @@
 {
-  "name": "dotdrift",
+  "name": "@wombatfreak6/dotdrift",
   "version": "0.1.0",
   "description": "Detect drift between .env files — npm wrapper for the dotdrift Python CLI",
   "keywords": ["dotenv", "env", "drift", "cli", "devtools", "dotdrift"],

@@ -1,6 +1,6 @@
 # dotdrift npm wrapper
 
-> `npx dotdrift` — use the [dotdrift](https://github.com/Wombatfreak6/envdiff)
+> `npx @wombatfreak6/dotdrift` — use the [dotdrift](https://github.com/Wombatfreak6/envdiff)
 > Python CLI without installing it globally.
 
 ## Requirements
@@ -17,10 +17,10 @@ pip install dotdrift
 
 ```bash
 # One-off via npx (no install needed)
-npx dotdrift check .env .env.example
+npx @wombatfreak6/dotdrift check .env .env.example
 
-# Or install globally
-npm install -g dotdrift
+# Or install globally — installs the `dotdrift` command
+npm install -g @wombatfreak6/dotdrift
 dotdrift check .env .env.example
 ```
 

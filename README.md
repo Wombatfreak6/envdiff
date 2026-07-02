@@ -6,7 +6,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/dotdrift.svg)](https://pypi.org/project/dotdrift/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/Wombatfreak6/envdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/Wombatfreak6/envdiff/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/dotdrift.svg)](https://www.npmjs.com/package/dotdrift)
+[![npm](https://img.shields.io/npm/v/%40wombatfreak6%2Fdotdrift.svg)](https://www.npmjs.com/package/@wombatfreak6/dotdrift)
 
 ---
 
@@ -19,7 +19,7 @@ pip install dotdrift
 Or via npm (requires Python 3.11+ on `$PATH`):
 
 ```bash
-npx dotdrift
+npx @wombatfreak6/dotdrift
 ```
 
 ---
