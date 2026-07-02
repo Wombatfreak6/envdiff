@@ -21,7 +21,7 @@ from envdiff.differ import compare, from_live_env
 from envdiff.parser import parse
 
 app = typer.Typer(
-    name="envdiff",
+    name="dotdrift",
     help="Detect drift between .env files.",
     add_completion=False,
     # Show subcommand docstrings in --help without truncation.

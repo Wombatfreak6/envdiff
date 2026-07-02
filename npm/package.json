@@ -1,8 +1,8 @@
 {
-  "name": "envdiff",
+  "name": "dotdrift",
   "version": "0.1.0",
-  "description": "Detect drift between .env files — npm wrapper for the envdiff Python CLI",
-  "keywords": ["dotenv", "env", "diff", "cli", "devtools"],
+  "description": "Detect drift between .env files — npm wrapper for the dotdrift Python CLI",
+  "keywords": ["dotenv", "env", "drift", "cli", "devtools", "dotdrift"],
   "homepage": "https://github.com/Wombatfreak6/envdiff",
   "repository": {
     "type": "git",
@@ -10,7 +10,7 @@
   },
   "license": "MIT",
   "bin": {
-    "envdiff": "./index.js"
+    "dotdrift": "./index.js"
   },
   "engines": {
     "node": ">=18"

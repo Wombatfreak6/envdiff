@@ -6,28 +6,28 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
-## [0.1.0] — unreleased
+## [0.1.0] — 2026-07-02
 
 ### Added
 
-- **`envdiff check`** — compare two `.env` files and report missing, extra,
+- **`dotdrift check`** — compare two `.env` files and report missing, extra,
   unset, and (optionally) conflicting keys.  Supports `--strict`, `--ignore`,
   `--conflicts`, `--json`, and `--quiet` flags.
-- **`envdiff sync`** — generate a redacted `.env.example` from a real `.env`.
+- **`dotdrift sync`** — generate a redacted `.env.example` from a real `.env`.
   Supports `--output`, `--overwrite`, and `--dry-run`.
-- **`envdiff live`** — compare `os.environ` against a reference file using
+- **`dotdrift live`** — compare `os.environ` against a reference file using
   `from_live_env()`.
-- **`envdiff watch`** — poll a `.env` file for changes and re-run `check` on
+- **`dotdrift watch`** — poll a `.env` file for changes and re-run `check` on
   every save.  Uses `stat().st_mtime` with no external dependencies.
 - **Python API**: `compare()`, `from_live_env()`, `parse()` — all importable
-  from the top-level `envdiff` package.
+  from the top-level `envdiff` package (`from envdiff import compare`).
 - **JSON output** (`--json`) for all commands, designed to pipe into `jq`.
 - **Strict mode** (`--strict`) — exits 2 when undocumented extra keys exist.
 - **Rich terminal output** — coloured tables with MISSING / EXTRA / UNSET /
   CONFLICT badges, wrapped in a named panel.
-- **npm wrapper** — `npx envdiff` delegates to `python3 -m envdiff` with
+- **npm wrapper** — `npx dotdrift` delegates to `python3 -m envdiff` with
   friendly error messages when Python or the package is missing.
-- **`pyproject.toml`** with Hatchling build backend, `envdiff` console-script
+- **`pyproject.toml`** with Hatchling build backend, `dotdrift` console-script
   entry point, and `[dev]` optional dependencies.
 - **GitHub Actions CI** — pytest matrix across Python 3.11 and 3.12.
 - **GitHub Actions publish** — OIDC trusted-publisher flow triggered on

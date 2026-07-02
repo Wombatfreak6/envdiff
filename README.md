@@ -1,24 +1,25 @@
-# envdiff
+# dotdrift
 
 > Detect drift between your `.env` files — locally, in CI, and against your live environment.
 
-[![PyPI version](https://img.shields.io/pypi/v/envdiff)](https://pypi.org/project/envdiff/)
-[![Python versions](https://img.shields.io/pypi/pyversions/envdiff)](https://pypi.org/project/envdiff/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PyPI version](https://img.shields.io/pypi/v/dotdrift.svg)](https://pypi.org/project/dotdrift/)
+[![Python versions](https://img.shields.io/pypi/pyversions/dotdrift.svg)](https://pypi.org/project/dotdrift/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/Wombatfreak6/envdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/Wombatfreak6/envdiff/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/dotdrift.svg)](https://www.npmjs.com/package/dotdrift)
 
 ---
 
 ## Install
 
 ```bash
-pip install envdiff
+pip install dotdrift
 ```
 
 Or via npm (requires Python 3.11+ on `$PATH`):
 
 ```bash
-npx envdiff
+npx dotdrift
 ```
 
 ---
@@ -27,25 +28,25 @@ npx envdiff
 
 ```bash
 # Compare .env against .env.example (the defaults)
-envdiff check
+dotdrift check
 
 # Compare two specific files
-envdiff check .env .env.staging
+dotdrift check .env .env.staging
 
 # Fail the build if any extra, undocumented keys exist
-envdiff check --strict
+dotdrift check --strict
 
 # Pipe JSON output into jq
-envdiff check --json | jq .missing
+dotdrift check --json | jq .missing
 
 # Generate a redacted .env.example from your real .env
-envdiff sync .env --output .env.example
+dotdrift sync .env --output .env.example
 
 # Check the live process environment against a reference
-envdiff live .env.example
+dotdrift live .env.example
 
 # Re-run check every time .env changes (Ctrl+C to stop)
-envdiff watch
+dotdrift watch
 ```
 
 ---
@@ -77,7 +78,7 @@ for key, entry in parsed.entries.items():
 ### `check`
 
 ```
-envdiff check [SOURCE] [REFERENCE] [OPTIONS]
+dotdrift check [SOURCE] [REFERENCE] [OPTIONS]
 ```
 
 Compare SOURCE (default: `.env`) against REFERENCE (default: `.env.example`)
@@ -98,7 +99,7 @@ and report missing, extra, unset, or conflicting keys.
 ### `sync`
 
 ```
-envdiff sync [SOURCE] [OPTIONS]
+dotdrift sync [SOURCE] [OPTIONS]
 ```
 
 Generate a `.env.example` from SOURCE with every value redacted (set to `""`).
@@ -115,7 +116,7 @@ A header comment block is prepended automatically.
 ### `live`
 
 ```
-envdiff live [REFERENCE] [OPTIONS]
+dotdrift live [REFERENCE] [OPTIONS]
 ```
 
 Compare `os.environ` (the live running environment) against REFERENCE.
@@ -132,7 +133,7 @@ variables are injected before the application starts.
 ### `watch`
 
 ```
-envdiff watch [SOURCE] [REFERENCE] [OPTIONS]
+dotdrift watch [SOURCE] [REFERENCE] [OPTIONS]
 ```
 
 Poll SOURCE for file changes and re-run `check` on every save.
@@ -154,22 +155,22 @@ Add this step to your workflow to gate merges on a clean env:
 ```yaml
 - name: Check .env drift
   run: |
-    pip install envdiff
-    envdiff check .env.ci .env.example --strict
+    pip install dotdrift
+    dotdrift check .env.ci .env.example --strict
 ```
 
 Or pipe JSON results into a downstream step:
 
 ```yaml
 - name: Env drift report
-  run: envdiff check --json --quiet > env_report.json
+  run: dotdrift check --json --quiet > env_report.json
 ```
 
 ---
 
 ## Why not just use `python-dotenv`?
 
-`python-dotenv` **loads** `.env` files into `os.environ`. `envdiff` **audits**
+`python-dotenv` **loads** `.env` files into `os.environ`. `dotdrift` **audits**
 them — it tells you what is missing, what is undocumented, and what has drifted
 between environments. They solve different problems and work well together.
 
